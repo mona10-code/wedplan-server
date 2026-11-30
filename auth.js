@@ -8,7 +8,7 @@ import { client, db } from "./lib/db.js";
  * Public URL of this API. Google redirects here after consent, so it must match
  * the Authorized redirect URI in Google Cloud Console:
  *   {BETTER_AUTH_URL}/api/auth/callback/google
- */
+ */ 
 const serverURL = (
   process.env.BETTER_AUTH_URL || `${process.env.PORT || 5000}`
 ).replace(/\/+$/, "");
