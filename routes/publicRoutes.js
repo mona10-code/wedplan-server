@@ -3,7 +3,7 @@ import { Router } from "express";
 const router = Router();
 
 /**
- * GET /api/public/stats
+ * GET /api/public/stats 
  *
  * Real marketplace numbers for the landing page. Only aggregate counts are
  * exposed so no private account data leaves the API.
