@@ -17,7 +17,7 @@ function toObjectId(value) {
   return ObjectId.isValid(id) ? new ObjectId(id) : null;
 }
 
-/**
+/** 
  * Services store `vendorId` as the Better Auth user id string, but older
  * documents used ObjectId values. Match both so a vendor never loses their
  * listings during the migration window.
