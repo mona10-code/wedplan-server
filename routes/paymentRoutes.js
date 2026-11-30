@@ -38,7 +38,7 @@ async function findUserById(userId) {
   return users.findOne({ id: strId });
 }
 
-/** A session only unlocks premium when Stripe says the money is captured. */
+/** A session only unlocks premium when Stripe says the money is captured. */ 
 function isPaidCheckoutSession(session) {
   return session?.mode === "payment" && session?.payment_status === "paid";
 }
