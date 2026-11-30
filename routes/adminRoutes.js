@@ -10,7 +10,7 @@ function toObjectId(value) {
   return ObjectId.isValid(id) ? new ObjectId(id) : null;
 }
 
-/** Matches both string ids and legacy ObjectId ids. */
+/** Matches both string ids and legacy ObjectId ids. */ 
 function idFilter(value) {
   const id = String(value ?? "");
   const clauses = [{ _id: id }];
