@@ -14,7 +14,7 @@ function ownerFilter(field, value) {
   }
 
   return { $or: clauses };
-}
+} 
 
 // GET /api/dashboard/vendor-stats - live numbers for the vendor overview.
 router.get(
