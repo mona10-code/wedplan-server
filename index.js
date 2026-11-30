@@ -32,7 +32,7 @@ app.use(
 
 // App-specific auth helpers. They must be registered BEFORE the Better Auth
 // catch-all below, otherwise `/api/auth/*` swallows `/api/auth/me` and
-// `/api/auth/jwt`.
+// `/api/auth/jwt`. 
 app.get("/api/auth/jwt", requireAuth, (req, res) => {
   const token = signUserJwt(req.user);
 
