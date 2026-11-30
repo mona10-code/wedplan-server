@@ -5,7 +5,7 @@ import { auth } from "../auth.js";
 import { db } from "../lib/db.js";
 import { verifyUserJwt } from "../lib/jwt.js";
 
-/** Must match the `baseURL` in auth.js - Better Auth signs tokens with it. */
+/** Must match the `baseURL` in auth.js - Better Auth signs tokens with it. */ 
 const AUTH_BASE_URL = (
   process.env.BETTER_AUTH_URL
 ).replace(/\/+$/, "");
