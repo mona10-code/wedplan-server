@@ -14,7 +14,7 @@ function toObjectId(value) {
   return ObjectId.isValid(id) ? new ObjectId(id) : null;
 }
 
-/**
+/** 
  * Bookings are written with string ids, but older documents stored ObjectId
  * values. Match both shapes to keep history visible after the migration.
  */
