@@ -19,7 +19,7 @@ function serializeTransaction(document) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* GET /api/transactions/me - the signed-in vendor's billing history          */
+/*  GET /api/transactions/me - the signed-in vendor's billing history          */
 /* -------------------------------------------------------------------------- */
 
 router.get("/me", requireAuth, requireRole("vendor"), async (req, res) => {
