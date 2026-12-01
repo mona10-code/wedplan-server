@@ -33,6 +33,17 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: Array.from(new Set([clientURL, serverURL])),
 
+  advanced: {
+    defaultCookieAttributes: {
+      sameSite:"none",
+      secure: true,
+      httpOnly: true,
+    },
+    crossSubDomainCookies: {
+      enabled: false,
+    },
+  },
+
   // `usePlural` keeps the auth collections aligned with the domain collections:
   // users, sessions, accounts and verifications.
   database: mongodbAdapter(db, { client, usePlural: true }),
