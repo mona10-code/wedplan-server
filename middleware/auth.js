@@ -1,14 +1,12 @@
 import { ObjectId } from "mongodb";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { fromNodeHeaders } from "better-auth/node";
-import { auth } from "../auth.js";
+import { auth, authBaseURL } from "../auth.js";
 import { db } from "../lib/db.js";
 import { verifyUserJwt } from "../lib/jwt.js";
 
-/** Must match the `baseURL` in auth.js - Better Auth signs tokens with it. */ 
-const AUTH_BASE_URL = (
-  process.env.BETTER_AUTH_URL
-).replace(/\/+$/, "");
+/** Single source of truth: `BETTER_AUTH_URL`, also pinned on the JWT plugin. */
+const AUTH_BASE_URL = authBaseURL;
 const JWKS = createRemoteJWKSet(new URL(`${AUTH_BASE_URL}/api/auth/jwks`));
 
 /**

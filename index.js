@@ -18,10 +18,11 @@ import publicRoutes from "./routes/publicRoutes.js";
 
 const app = express();
 const port = process.env.PORT || 5000;
-const clientURL = (process.env.CLIENT_URL).replace(
-  /\/+$/,
-  ""
-);
+const clientURL = (
+  process.env.CLIENT_URL ||
+  process.env.BETTER_AUTH_PUBLIC_URL ||
+  "http://localhost:3000"
+).replace(/\/+$/, "");
 
 app.use(
   cors({
